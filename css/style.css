@@ -561,11 +561,15 @@ body {
   --header-shadow: 0 10px 30px rgba(8, 31, 51, .09);
 }
 .site-header {
-  position: sticky; top: 0; z-index: 1000; width: 100%;
-  background: rgba(255,255,255,.97);
-  border-bottom: 1px solid var(--header-border);
-  box-shadow: var(--header-shadow);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(0,0,0,.97);
+  border-bottom: 1px solid rgba(57, 184, 255, .22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 .site-header::before {
   content: ""; display: block; height: 3px;
@@ -646,7 +650,7 @@ main h2::after,section h2::after {
   .primary-nav {
     position: absolute; top: calc(100% + 1px); right: 0; left: 0;
     display: none; margin: 0; padding: 10px 18px 18px;
-    background: #fff; border-bottom: 1px solid var(--header-border);
+    background: #000000; border-bottom: 1px solid var(--header-border);
     box-shadow: 0 18px 28px rgba(8,31,51,.12);
   }
   .primary-nav.is-open { display: block; }
