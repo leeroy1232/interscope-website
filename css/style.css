@@ -34,11 +34,13 @@ body {
 .logo {
   display: flex;
   align-items: center;
+  text-decoration: none;
 }
 
-.logo-img {
-  height: 52px;
-  width: auto;
+.logo img {
+  height: auto;
+  width: 180px;
+  object-fit: contain;
   display: block;
 }
 
