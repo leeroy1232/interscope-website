@@ -1,152 +1,581 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="description" content="INTERSCOPE AIRMARITIME LOGISTICS LIMITED offers logistics, transport, clearing and forwarding services in Kenya and East Africa.">
-<meta name="keywords" content="logistics Kenya, clearing and forwarding Mombasa, cargo transport Kenya, freight services East Africa">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>INTERSCOPE AIRMARITIME LOGISTICS LIMITED</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="images/favicon.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MonoFit | Premium Fitness Wear</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        mono: {
+                            black: '#050505',
+                            dark: '#0a0f0a',
+                            green: '#0d1f0d',
+                            emerald: '#064e3b',
+                            accent: '#10b981',
+                            light: '#34d399',
+                            glow: '#00ff88',
+                        }
+                    },
+                    animation: {
+                        'slide-in': 'slideIn 0.35s ease-out',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'scale-up': 'scaleUp 0.25s ease-out',
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateY(12px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        scaleUp: {
+                            '0%': { transform: 'scale(0.96)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
 </head>
-<body>
+<body class="text-gray-100 font-sans overflow-x-hidden">
 
-<header class="navbar">
-  <div class="logo">
-    <a href="index.html">
-      <img src="images/logo.png" alt="INTERSCOPE Logo" class="logo-img">
-    </a>
-  </div>
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 payment-modal">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-mono-emerald to-mono-accent"></div>
 
-  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-mono-emerald to-mono-accent flex items-center justify-center mx-auto mb-4 shadow-lg shadow-mono-accent/20">
+                    <i class="fas fa-dumbbell text-mono-black text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-display font-bold neon-text">MonoFit</h2>
+                <p class="text-gray-400 text-sm mt-2">Premium Fitness Wear</p>
+            </div>
 
-  <nav>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="clearing-forwarding.html">Clearing & Forwarding</a></li>
-      <li><a href="health-safety.html">Health & Safety</a></li>
-      <li><a href="relief-foods.html">Relief Foods</a></li>
-      <li><a href="contact.html">Request Quote</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </nav>
-</header>
+            <div class="flex mb-6 bg-mono-dark rounded-xl p-1">
+                <button onclick="switchAuthTab('login')" id="tab-login" class="flex-1 py-2 rounded-lg text-sm font-medium transition-all bg-mono-emerald text-white">Login</button>
+                <button onclick="switchAuthTab('signup')" id="tab-signup" class="flex-1 py-2 rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-white">Sign Up</button>
+            </div>
 
-  <section class="hero">
-    <div class="hero-overlay">
-      <div class="hero-content">
-        <h1>Modern Logistics Solutions Across Sea, Air and Land</h1>
-        <p>
-          INTERSCOPE AIRMARITIME LOGISTICS LIMITED delivers reliable transport,
-          clearing, forwarding, cargo handling and safety-driven logistics services.
-        </p>
-        <p style="margin-top:10px; font-weight:bold; color:#39b8ff;">
-  Trusted logistics partner across East Africa
-</p>
-        <div class="hero-buttons">
-          <a href="services.html" class="btn">Our Services</a>
-          <a href="contact.html" class="btn btn-outline">Contact Us</a>
+            <form id="login-form" class="space-y-4" onsubmit="handleLogin(event)">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Email or Phone</label>
+                    <input type="text" id="login-email" class="input-field w-full rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="name@email.com or 07XX XXX XXX" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Password</label>
+                    <input type="password" id="login-password" class="input-field w-full rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-xl font-bold text-mono-black mt-6">
+                    Sign In
+                </button>
+            </form>
+
+            <form id="signup-form" class="space-y-4 hidden" onsubmit="handleSignup(event)">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">First Name</label>
+                        <input type="text" id="signup-firstname" class="input-field w-full rounded-xl px-3 py-2 text-white placeholder-gray-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Last Name</label>
+                        <input type="text" id="signup-lastname" class="input-field w-full rounded-xl px-3 py-2 text-white placeholder-gray-500" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Email Address</label>
+                    <input type="email" id="signup-email" class="input-field w-full rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="name@email.com" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Phone Number</label>
+                    <input type="tel" id="signup-phone" class="input-field w-full rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="07XX XXX XXX" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Password</label>
+                    <input type="password" id="signup-password" class="input-field w-full rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="Min 8 characters" minlength="8" required>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-xl font-bold text-mono-black mt-6">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="text-center text-xs text-gray-500 mt-6">
+                Demo version only • data is saved in this browser
+            </p>
         </div>
-      </div>
     </div>
-  </section>
 
-  <section class="intro section">
-    <h2>Welcome to INTERSCOPE</h2>
-    <p>
-      We provide professional logistics, cargo handling, transportation,
-      clearing and forwarding solutions designed for efficiency, safety and trust.
-    </p>
-  </section>
+    <!-- Main App -->
+    <div id="main-app" class="hidden">
+        <nav class="fixed top-0 w-full z-40 glass-panel border-b border-mono-emerald/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('shop')">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-mono-emerald to-mono-accent flex items-center justify-center shadow-lg shadow-mono-accent/20">
+                            <i class="fas fa-dumbbell text-mono-black text-lg"></i>
+                        </div>
+                        <span class="text-xl font-display font-bold tracking-wider neon-text">MONOFIT</span>
+                    </div>
 
-  <section class="services-preview section">
-    <p>
-  We deliver complete logistics solutions including transportation,
-  warehousing, cargo handling, clearing and forwarding, and specialized
-  support services designed for efficiency and reliability.
-    </p>
-    <div class="card-grid">
-      <div class="card">
-        <h3>Transportation</h3>
-        <p>Efficient cargo movement with dependable logistics support.</p>
-      </div>
-      <div class="card">
-        <h3>Clearing & Forwarding</h3>
-        <p>Professional customs handling and shipment coordination.</p>
-      </div>
-      <div class="card">
-        <h3>Health & Safety</h3>
-        <p>Operational safety standards that protect people and goods.</p>
-      </div>
-      <div class="card">
-        <h3>Relief Foods</h3>
-        <p>Specialized support in food supply and relief logistics.</p>
-      </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="navigateTo('orders')" class="p-2 hover:bg-mono-emerald/10 rounded-xl transition-all relative">
+                            <i class="fas fa-clipboard-list text-mono-accent text-lg"></i>
+                        </button>
+                        <button onclick="navigateTo('profile')" class="p-2 hover:bg-mono-emerald/10 rounded-xl transition-all">
+                            <i class="fas fa-user text-mono-accent text-lg"></i>
+                        </button>
+                        <button onclick="navigateTo('cart')" class="p-2 hover:bg-mono-emerald/10 rounded-xl transition-all relative">
+                            <i class="fas fa-shopping-cart text-mono-accent text-lg"></i>
+                            <span id="nav-cart-count" class="cart-badge hidden">0</span>
+                        </button>
+                        <button onclick="logout()" class="p-2 hover:bg-red-500/10 rounded-xl transition-all text-red-400">
+                            <i class="fas fa-sign-out-alt text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="pt-16 flex min-h-screen">
+            <aside class="w-64 glass-panel border-r border-mono-emerald/10 fixed h-full hidden md:block">
+                <div class="p-6">
+                    <div class="mb-8">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-4">Main Menu</p>
+                        <nav class="space-y-1">
+                            <button onclick="navigateTo('shop')" id="nav-shop" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 text-gray-300 hover:text-white active">
+                                <i class="fas fa-store w-5"></i>
+                                <span>Shop</span>
+                            </button>
+                            <button onclick="navigateTo('cart')" id="nav-cart" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 text-gray-300 hover:text-white">
+                                <i class="fas fa-shopping-cart w-5"></i>
+                                <span>My Cart</span>
+                                <span id="sidebar-cart-count" class="ml-auto bg-mono-accent text-mono-black text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
+                            </button>
+                            <button onclick="navigateTo('orders')" id="nav-orders" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 text-gray-300 hover:text-white">
+                                <i class="fas fa-box w-5"></i>
+                                <span>My Orders</span>
+                            </button>
+                        </nav>
+                    </div>
+
+                    <div class="mb-8">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-4">Account</p>
+                        <nav class="space-y-1">
+                            <button onclick="navigateTo('profile')" id="nav-profile" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 text-gray-300 hover:text-white">
+                                <i class="fas fa-user-circle w-5"></i>
+                                <span>Profile</span>
+                            </button>
+                            <button onclick="navigateTo('addresses')" id="nav-addresses" class="sidebar-item w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 text-gray-300 hover:text-white">
+                                <i class="fas fa-map-marker-alt w-5"></i>
+                                <span>Delivery Addresses</span>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-0 w-full p-6 border-t border-mono-emerald/10">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-mono-emerald to-mono-accent flex items-center justify-center text-mono-black font-bold" id="user-avatar">
+                            JD
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium truncate" id="user-name">John Doe</p>
+                            <p class="text-xs text-gray-500 truncate" id="user-email">john@email.com</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="flex-1 md:ml-64 p-6 max-w-7xl mx-auto w-full">
+
+                <!-- SHOP -->
+                <div id="window-shop" class="window active">
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-display font-bold mb-2">Shop Collection</h1>
+                        <p class="text-gray-400">Premium fitness wear for peak performance</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <button onclick="filterProducts('all')" class="filter-btn px-6 py-2 rounded-full bg-mono-emerald text-white text-sm font-medium transition-all" data-filter="all">All</button>
+                        <button onclick="filterProducts('tops')" class="filter-btn px-6 py-2 rounded-full glass-card text-gray-300 hover:text-white text-sm font-medium transition-all" data-filter="tops">Tops</button>
+                        <button onclick="filterProducts('bottoms')" class="filter-btn px-6 py-2 rounded-full glass-card text-gray-300 hover:text-white text-sm font-medium transition-all" data-filter="bottoms">Bottoms</button>
+                        <button onclick="filterProducts('accessories')" class="filter-btn px-6 py-2 rounded-full glass-card text-gray-300 hover:text-white text-sm font-medium transition-all" data-filter="accessories">Accessories</button>
+                    </div>
+
+                    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+                </div>
+
+                <!-- CART -->
+                <div id="window-cart" class="window">
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-display font-bold mb-2">Shopping Cart</h1>
+                        <p class="text-gray-400">Review your items before checkout</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-4" id="cart-items-container"></div>
+
+                        <div class="lg:col-span-1">
+                            <div class="glass-panel rounded-2xl p-6 sticky top-24">
+                                <h3 class="text-xl font-bold mb-6">Order Summary</h3>
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-gray-400">
+                                        <span>Subtotal</span>
+                                        <span id="cart-subtotal">KES 0</span>
+                                    </div>
+                                    <div class="flex justify-between text-gray-400">
+                                        <span>Shipping</span>
+                                        <span id="cart-shipping">Free</span>
+                                    </div>
+                                    <div class="border-t border-mono-emerald/20 pt-3">
+                                        <div class="flex justify-between text-xl font-bold text-mono-accent">
+                                            <span>Total</span>
+                                            <span id="cart-total">KES 0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button onclick="proceedToCheckout()" id="checkout-btn" disabled class="w-full py-4 bg-mono-emerald/30 text-gray-500 rounded-xl font-bold cursor-not-allowed transition-all">
+                                    Proceed to Checkout
+                                </button>
+                                <p class="text-xs text-gray-500 text-center mt-4">
+                                    <i class="fas fa-shield-alt mr-1"></i> Demo checkout
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHECKOUT -->
+                <div id="window-checkout" class="window">
+                    <button onclick="navigateTo('cart')" class="mb-6 text-gray-400 hover:text-white flex items-center space-x-2 transition-colors">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Cart</span>
+                    </button>
+
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-display font-bold mb-2">Checkout</h1>
+                        <p class="text-gray-400">Complete your purchase securely</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div class="glass-panel rounded-2xl p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-bold flex items-center">
+                                        <i class="fas fa-map-marker-alt text-mono-accent mr-2"></i>
+                                        Delivery Address
+                                    </h3>
+                                    <button onclick="navigateTo('addresses')" class="text-sm text-mono-accent hover:underline">Change</button>
+                                </div>
+                                <div id="selected-address" class="glass-card rounded-xl p-4">
+                                    <p class="text-gray-400 text-sm">No address selected. Please add a delivery address.</p>
+                                </div>
+                            </div>
+
+                            <div class="glass-panel rounded-2xl p-6">
+                                <h3 class="text-lg font-bold mb-4 flex items-center">
+                                    <i class="fas fa-credit-card text-mono-accent mr-2"></i>
+                                    Payment Method
+                                </h3>
+                                <div class="space-y-3">
+                                    <label class="flex items-center p-4 glass-card rounded-xl cursor-pointer border-2 border-mono-accent bg-mono-accent/5">
+                                        <input type="radio" name="payment" value="mpesa" checked class="w-5 h-5 text-mono-accent bg-mono-dark border-mono-emerald">
+                                        <div class="ml-4 flex-1">
+                                            <div class="font-bold flex items-center">
+                                                <i class="fas fa-mobile-alt text-green-400 mr-2"></i>
+                                                M-Pesa
+                                            </div>
+                                            <div class="text-xs text-gray-400">Simulated STK push demo</div>
+                                        </div>
+                                        <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center border border-green-500/30">
+                                            <span class="text-green-400 font-bold text-xs">M-PESA</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="glass-panel rounded-2xl p-6">
+                                <h3 class="text-lg font-bold mb-4">Contact Information</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1 uppercase">Phone for Payment</label>
+                                        <input type="tel" id="checkout-phone" class="input-field w-full rounded-xl px-4 py-3 text-white" placeholder="07XX XXX XXX">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="glass-panel rounded-2xl p-6 sticky top-24">
+                                <h3 class="text-xl font-bold mb-6">Order Details</h3>
+                                <div id="checkout-items" class="space-y-4 mb-6 max-h-64 overflow-y-auto custom-scrollbar"></div>
+                                <div class="border-t border-mono-emerald/20 pt-4 space-y-2">
+                                    <div class="flex justify-between text-gray-400">
+                                        <span>Subtotal</span>
+                                        <span id="checkout-subtotal">KES 0</span>
+                                    </div>
+                                    <div class="flex justify-between text-gray-400">
+                                        <span>Shipping</span>
+                                        <span>Free</span>
+                                    </div>
+                                    <div class="flex justify-between text-2xl font-bold text-mono-accent pt-2">
+                                        <span>Total</span>
+                                        <span id="checkout-total">KES 0</span>
+                                    </div>
+                                </div>
+                                <button onclick="processPayment()" id="pay-btn" class="w-full mt-6 py-4 btn-primary rounded-xl font-bold text-mono-black flex items-center justify-center space-x-2">
+                                    <span>Pay with M-Pesa</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ORDERS -->
+                <div id="window-orders" class="window">
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-display font-bold mb-2">My Orders</h1>
+                        <p class="text-gray-400">Track and manage your orders</p>
+                    </div>
+
+                    <div class="flex space-x-2 mb-6 overflow-x-auto pb-2">
+                        <button onclick="filterOrders('all')" class="order-filter px-4 py-2 rounded-full bg-mono-emerald text-white text-sm font-medium whitespace-nowrap" data-status="all">All Orders</button>
+                        <button onclick="filterOrders('pending')" class="order-filter px-4 py-2 rounded-full glass-card text-gray-300 text-sm font-medium whitespace-nowrap" data-status="pending">Pending</button>
+                        <button onclick="filterOrders('completed')" class="order-filter px-4 py-2 rounded-full glass-card text-gray-300 text-sm font-medium whitespace-nowrap" data-status="completed">Completed</button>
+                        <button onclick="filterOrders('cancelled')" class="order-filter px-4 py-2 rounded-full glass-card text-gray-300 text-sm font-medium whitespace-nowrap" data-status="cancelled">Cancelled</button>
+                    </div>
+
+                    <div id="orders-list" class="space-y-4"></div>
+                </div>
+
+                <!-- PROFILE -->
+                <div id="window-profile" class="window">
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-display font-bold mb-2">My Profile</h1>
+                        <p class="text-gray-400">Manage your account information</p>
+                    </div>
+
+                    <div class="max-w-2xl">
+                        <div class="glass-panel rounded-2xl p-8">
+                            <div class="flex items-center space-x-6 mb-8">
+                                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-mono-emerald to-mono-accent flex items-center justify-center text-mono-black text-3xl font-bold shadow-lg shadow-mono-accent/20" id="profile-avatar">
+                                    JD
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold" id="profile-name">John Doe</h3>
+                                    <p class="text-gray-400" id="profile-email">john@email.com</p>
+                                    <p class="text-sm text-mono-accent mt-1">Member since 2026</p>
+                                </div>
+                            </div>
+
+                            <form onsubmit="updateProfile(event)" class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">First Name</label>
+                                        <input type="text" id="edit-firstname" class="input-field w-full rounded-xl px-4 py-3 text-white" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Last Name</label>
+                                        <input type="text" id="edit-lastname" class="input-field w-full rounded-xl px-4 py-3 text-white" required>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Email Address</label>
+                                    <input type="email" id="edit-email" class="input-field w-full rounded-xl px-4 py-3 text-white" required>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Phone Number</label>
+                                    <input type="tel" id="edit-phone" class="input-field w-full rounded-xl px-4 py-3 text-white" required>
+                                </div>
+
+                                <div class="pt-4 border-t border-mono-emerald/10">
+                                    <h4 class="font-bold mb-4 text-sm uppercase tracking-wider text-gray-400">Change Password</h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Current Password</label>
+                                            <input type="password" id="edit-current-password" class="input-field w-full rounded-xl px-4 py-3 text-white" placeholder="Leave blank to keep unchanged">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">New Password</label>
+                                            <input type="password" id="edit-new-password" class="input-field w-full rounded-xl px-4 py-3 text-white" placeholder="Min 8 characters">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex space-x-4 pt-4">
+                                    <button type="submit" class="btn-primary px-8 py-3 rounded-xl font-bold text-mono-black">
+                                        Save Changes
+                                    </button>
+                                    <button type="button" onclick="navigateTo('shop')" class="px-8 py-3 glass-card rounded-xl font-medium hover:bg-mono-emerald/20 transition-all">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADDRESSES -->
+                <div id="window-addresses" class="window">
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-display font-bold mb-2">Delivery Addresses</h1>
+                        <p class="text-gray-400">Manage where your orders are delivered</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="addresses-grid"></div>
+                </div>
+            </main>
+        </div>
     </div>
-  </section>
 
-    <section class="section">
-    <h2>Why Choose INTERSCOPE</h2>
-    <div class="card-grid">
-      <div class="card">
-        <h3>Reliable Delivery</h3>
-        <p>We focus on timely cargo movement and dependable logistics execution.</p>
-      </div>
-      <div class="card">
-        <h3>Operational Safety</h3>
-        <p>Our logistics process values safety, discipline and responsible handling.</p>
-      </div>
-      <div class="card">
-        <h3>Professional Support</h3>
-        <p>We provide responsive service and practical logistics coordination.</p>
-      </div>
-      <div class="card">
-        <h3>Modern Approach</h3>
-        <p>Our workflow is structured for efficiency, clarity and better customer experience.</p>
-      </div>
-    </div>
-  </section>
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeProductModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="glass-panel rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar transform scale-95 opacity-0 transition-all duration-300" id="product-modal-content">
+                <div class="grid md:grid-cols-2 gap-8 p-8">
+                    <div class="relative rounded-2xl overflow-hidden aspect-square">
+                        <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span id="modal-category" class="text-mono-accent text-sm font-semibold uppercase tracking-wider"></span>
+                                <h2 id="modal-title" class="text-3xl font-display font-bold mt-2"></h2>
+                            </div>
+                            <button onclick="closeProductModal()" class="p-2 hover:bg-mono-emerald/20 rounded-full transition-all">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
 
-  <section class="section">
-  <h2>Our Operational Strength</h2>
-  <div class="card-grid">
-    <div class="card">
-      <h3>Regional Coverage</h3>
-      <p>Supporting logistics operations across Kenya and East Africa.</p>
-    </div>
-    <div class="card">
-      <h3>Efficient Coordination</h3>
-      <p>Structured workflows that ensure timely cargo movement.</p>
-    </div>
-    <div class="card">
-      <h3>Secure Handling</h3>
-      <p>Maintaining safety and control throughout logistics processes.</p>
-    </div>
-    <div class="card">
-      <h3>Client-Focused Delivery</h3>
-      <p>We prioritize reliability, communication and service quality.</p>
-    </div>
-  </div>
-</section>
-  
-  <section class="cta section">
-    <h2>Need Reliable Logistics Support?</h2>
-    <p>Let us help you move goods safely, quickly and professionally.</p>
-    <a href="contact.html" class="btn">Get In Touch</a>
-  </section>
+                        <p id="modal-price" class="text-3xl font-bold text-mono-accent"></p>
+                        <p id="modal-desc" class="text-gray-300 leading-relaxed"></p>
 
-<footer class="footer">
-  <p>© 2026 INTERSCOPE AIRMARITIME LOGISTICS LIMITED</p>
-  <p>Logistics • Transport • Clearing & Forwarding • Cargo Handling</p>
-</footer>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-3">Select Size</label>
+                            <div class="flex space-x-3" id="modal-sizes">
+                                <button onclick="selectSize('S')" class="size-btn w-12 h-12 rounded-xl glass-card transition-all font-medium" data-size="S">S</button>
+                                <button onclick="selectSize('M')" class="size-btn w-12 h-12 rounded-xl glass-card border-mono-accent bg-mono-accent/20 transition-all font-medium" data-size="M">M</button>
+                                <button onclick="selectSize('L')" class="size-btn w-12 h-12 rounded-xl glass-card transition-all font-medium" data-size="L">L</button>
+                                <button onclick="selectSize('XL')" class="size-btn w-12 h-12 rounded-xl glass-card transition-all font-medium" data-size="XL">XL</button>
+                            </div>
+                        </div>
 
-  <script src="js/script.js"></script>
-  
-<a href="https://wa.me/254720864121" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
-  &#9990;
-</a>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-3">Quantity</label>
+                            <div class="flex items-center space-x-4">
+                                <button onclick="adjustQty(-1)" class="w-12 h-12 rounded-xl glass-card transition-all flex items-center justify-center">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span id="modal-qty" class="text-xl font-bold w-8 text-center">1</span>
+                                <button onclick="adjustQty(1)" class="w-12 h-12 rounded-xl glass-card transition-all flex items-center justify-center">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
 
+                        <button onclick="addToCartFromModal()" class="w-full py-4 btn-primary rounded-xl font-bold text-mono-black text-lg flex items-center justify-center space-x-2">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Address Modal -->
+    <div id="address-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAddressModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="glass-panel rounded-3xl max-w-lg w-full p-8 transform scale-95 opacity-0 transition-all duration-300" id="address-modal-content">
+                <h3 class="text-2xl font-display font-bold mb-6" id="address-modal-title">Add New Address</h3>
+                <form onsubmit="saveAddress(event)" class="space-y-4">
+                    <input type="hidden" id="address-id">
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase">Address Label</label>
+                        <input type="text" id="addr-label" class="input-field w-full rounded-xl px-4 py-3 text-white" placeholder="Home, Office, etc." required>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase">Street Address</label>
+                        <input type="text" id="addr-street" class="input-field w-full rounded-xl px-4 py-3 text-white" placeholder="123 Main Street" required>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1 uppercase">City</label>
+                            <input type="text" id="addr-city" class="input-field w-full rounded-xl px-4 py-3 text-white" placeholder="Nairobi" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1 uppercase">Postal Code</label>
+                            <input type="text" id="addr-postal" class="input-field w-full rounded-xl px-4 py-3 text-white" placeholder="00100" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 uppercase">Phone Number</label>
+                        <input type="tel" id="addr-phone" class="input-field w-full rounded-xl px-4 py-3 text-white" placeholder="07XX XXX XXX" required>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <input type="checkbox" id="addr-default" class="w-5 h-5 rounded bg-mono-dark border-mono-emerald text-mono-accent">
+                        <label for="addr-default" class="text-sm text-gray-300">Set as default address</label>
+                    </div>
+
+                    <div class="flex space-x-4 pt-4">
+                        <button type="submit" class="flex-1 py-3 btn-primary rounded-xl font-bold text-mono-black">Save Address</button>
+                        <button type="button" onclick="closeAddressModal()" class="flex-1 py-3 glass-card rounded-xl font-medium hover:bg-mono-emerald/20 transition-all">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="fixed inset-0 z-[60] hidden payment-modal flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-8 text-center">
+            <div id="payment-content">
+                <div class="w-20 h-20 rounded-full bg-mono-emerald/20 flex items-center justify-center mx-auto mb-6">
+                    <div class="loader-mono"></div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Processing Payment</h3>
+                <p class="text-gray-400 text-sm">Please check your phone and enter M-Pesa PIN...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-8 right-8 glass-panel rounded-xl p-4 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center space-x-3 max-w-sm border-l-4 border-mono-accent">
+        <div class="w-10 h-10 rounded-full bg-mono-emerald/20 flex items-center justify-center flex-shrink-0">
+            <i id="toast-icon" class="fas fa-check text-mono-accent"></i>
+        </div>
+        <div>
+            <p id="toast-title" class="font-bold text-sm">Success</p>
+            <p id="toast-message" class="text-xs text-gray-400">Operation completed</p>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
 </body>
 </html>
